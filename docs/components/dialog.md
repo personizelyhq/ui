@@ -2,6 +2,7 @@
 import Basic from '../.vitepress/components/examples/dialog/Basic.vue'
 import Model from '../.vitepress/components/examples/dialog/Model.vue'
 import Form from '../.vitepress/components/examples/dialog/Form.vue'
+import Persistent from '../.vitepress/components/examples/dialog/Persistent.vue'
 </script>
 
 # Dialog
@@ -36,3 +37,12 @@ Dialog to show some collateral info about something.
 **Code**
 
 <<< @/.vitepress/components/examples/dialog/Form.vue
+
+### Persistent dialog
+<Example>
+  <Persistent />
+</Example>
+
+**Code**
+
+<<< @/.vitepress/components/examples/dialog/Persistent.vue
