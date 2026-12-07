@@ -4,7 +4,7 @@
       <slot name="trigger" />
     </DialogTrigger>
 
-    <DialogContent :class="props.class" @hide="$emit('hide')">
+    <DialogContent :class="props.class" :persistent="persistent" @hide="$emit('hide')">
       <DialogHeader>
         <DialogTitle v-if="title || $slots.title">
           <slot name="title">
@@ -64,15 +64,17 @@ const props = withDefaults(defineProps<DialogRootProps & {
   class?: HTMLAttributes['class'],
   title?: string,
   description?: string,
-  removeCloseButton?: boolean
+  removeCloseButton?: boolean,
+  persistent?: boolean
 }>(), {
-  removeCloseButton: false
+  removeCloseButton: false,
+  persistent: false
 })
 const emits = defineEmits<DialogRootEmits & {
   hide: []
 }>()
 
-const delegatedProps = useDelegatedProps(props, ['class', 'title', 'description', 'removeCloseButton'])
+const delegatedProps = useDelegatedProps(props, ['class', 'title', 'description', 'removeCloseButton', 'persistent'])
 const delegatedEmits = useEmitAsProps(emits, ['hide'])
 const forwarded = useForwardPropsEmits(delegatedProps, delegatedEmits)
 </script>
