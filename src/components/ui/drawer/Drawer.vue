@@ -5,6 +5,7 @@
     </DrawerTrigger>
 
     <DrawerContent
+      v-bind="contentEmits"
       :side="side"
       :class="props.class"
       :disable-overlay="disableOverlay"
@@ -50,6 +51,7 @@
 import {
   DialogClose,
   DialogRoot,
+  type DialogContentEmits,
   type DialogRootEmits,
   type DialogRootProps
 } from 'reka-ui'
@@ -78,11 +80,20 @@ const props = withDefaults(defineProps<DialogRootProps & {
   disableOverlay: false,
   disableOutsidePointerEvents: true
 })
-const emits = defineEmits<DialogRootEmits & {
+const emits = defineEmits<DialogRootEmits & DialogContentEmits & {
   hide: []
 }>()
 
+const contentEmitNames = [
+  'escapeKeyDown',
+  'pointerDownOutside',
+  'focusOutside',
+  'interactOutside',
+  'openAutoFocus',
+  'closeAutoFocus'
+]
 const delegatedProps = useDelegatedProps(props, ['class', 'title', 'side', 'description', 'disableOverlay', 'disableOutsidePointerEvents'])
-const delegatedEmits = useEmitAsProps(emits, ['hide'])
+const delegatedEmits = useEmitAsProps(emits, ['hide', ...contentEmitNames])
 const forwarded = useForwardPropsEmits(delegatedProps, delegatedEmits)
+const contentEmits = useEmitAsProps(emits, ['update:open', 'hide'])
 </script>
