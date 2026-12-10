@@ -3,7 +3,8 @@
     <AlertDialogTrigger as-child>
       <slot name="trigger" />
     </AlertDialogTrigger>
-    <AlertDialogContent :class="props.class">
+    <!-- Escape closes the dialog like Cancel does, so it is a cancel too -->
+    <AlertDialogContent :class="props.class" @escape-key-down="$emit('cancel')">
       <div class="flex flex-col gap-y-2 text-center sm:text-left">
         <AlertDialogTitle class="text-lg font-medium">
           <slot name="title">
